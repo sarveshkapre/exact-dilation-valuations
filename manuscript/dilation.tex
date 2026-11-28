@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact Dilation Valuations for Colored Binary Partitions},pdfauthor={Sarvesh Kapre}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\val}{\nu_2}
+\newcommand{\secop}{\Lambda}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\ord}{ord}
+\title{Exact Dilation Valuations for Colored Binary Partitions}
+\author{\normalsize Sarvesh Kapre\\[-1pt]{\small Independent Researcher}\\[-1pt]{\small\url{https://sarveshkapre.com}\quad\href{https://orcid.org/0009-0002-9326-9895}{ORCID 0009-0002-9326-9895}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(b_c(n)\) count the partitions of \(n\) into powers of two with \(c\) colors available at each part size. For every positive even color count we determine the exact exponent of two dividing the difference between counts at adjacent dyadic scales. The formula depends on the scale, the valuation of the argument, and the binary length of the odd part of the color count. It also determines the valuation of the difference across two scales. Both formulas have sharp starting scales for each fixed color count. At powers of two this proves Conjecture~5.5 of Gawron, Miska and Ulas and gives equality in its divisibility bound at every odd argument. For seven colors we find exact valuations of seven, nine and twelve at three consecutive scales for every odd argument, contradicting their Conjecture~5.6. The proof uses the even-section operator on the partition generating series. A weighted polynomial identity establishes the initial difference uniformly in the color count. We give finite polynomial certificates for the seven-color assertions and Lean formalizations of both main theorems.
+\end{abstract}
+\noindent\textbf{Keywords.} Binary partitions, colored partitions, 2-adic valuation, partition congruences, formal power series.\\
+\textbf{Mathematics Subject Classification (2020).} Primary 11P83. Secondary 05A17, 11P81.
+
+
+\section{Results and relation to earlier work}
+Fix \(c\ge1\). A partition specifies a nonnegative multiplicity for every pair consisting of a color and a part size \(2^j\). Its generating series is
+\[
+ B_c(x)=\sum_{n\ge0} b_c(n)x^n
+       =\prod_{j\ge0}(1-x^{2^j})^{-c}\in\Z[[x]].
+\]
+Every coefficient is determined by a finite product. Write \(\val(a)\) for the exponent of two in a nonzero integer \(a\). Define
+\[
+ L_{c,k}(n)=b_c(2^{k+1}n)-b_c(2^kn),\qquad
+ D_{c,k}(n)=b_c(2^{k+1}n)-b_c(2^{k-1}n)
+\]
+with \(k\ge0\) for \(L\) and \(k\ge1\) for \(D\).
+
+\begin{theorem}\label{th:even}
+Let \(c=2^v u\) with \(v\ge1\) and \(u\) odd. Put \(s=\lfloor\log_2 c\rfloor+1\) and \(d=\lfloor\log_2 u\rfloor=s-v-1\). For every \(n\ge1\),
+\begin{align}
+ \val(L_{c,k}(n))&=k+1-d+\val(n) &&(k\ge s),\label{eq:single}\\
+ \val(D_{c,k}(n))&=k-d+\val(n)   &&(k\ge s+1).\label{eq:double}
+\end{align}
+\end{theorem}
+For \(c=2^m,\ m\ge1\), equation~\eqref{eq:double} gives \(2^k\mid D_{c,k}(n)\) for \(k\ge m+2\), as conjectured in \cite[Conj.~5.5]{GMU}. At odd \(n\) the exponent is exactly \(k\). For example, \(c=6\) has odd part \(3\) and \(d=1\), so the two-step exponent at odd \(n\) is \(k-1\) for \(k\ge4\). Both differences at \(n=0\) equal zero. There are two points of overlap with the original paper. First, \cite[Lem.~4.4(1)]{GMU} already gives \(2^{v+2}\mid b_c(N)\) for \(N>c\), since both binomial coefficients in that lemma vanish. In particular it supplies the lower bound \(v+2\) for both initial differences at all positive arguments and every even \(c\), since both indices exceed \(c\). At \(c=2^m,\ k=m+2\) this is the full first modulus in Conjecture~5.5. Second, once Conjecture~5.5 holds, applying it at \(k+h\) to an odd \(q\) supplies the lower bound \(k+h\) for \(n=2^h q\). The strengthening at powers of two is exactness for every odd argument and every admissible scale.
+
+The thresholds are sharp for each even \(c\). At \(n=1\), both \(L_{c,s-1}(1)\) and \(D_{c,s}(1)\) are odd, whereas extending either formula one scale earlier would give \(s-d=v+1\). Indeed the parity identity \(b_c(j)\equiv\binom{c}{j}\pmod2\) follows from \(B_c(x)\equiv(1+x)^c\pmod2\) by the binary product identity, and also follows from \cite[Lem.~4.4]{GMU}. At \(j=2^{s-1}\) the binomial is odd by the top binary digit of \(c\). At \(j=2^s,2^{s+1}\) it is zero since \(j>c\).
+
+\begin{theorem}\label{th:seven}
+For \((k,e)=(5,7),(6,9),(7,12)\) and every \(n\ge0\),
+\[
+ D_{7,k}(n)\equiv 2^e n\pmod {2^{e+1}}.
+\]
+In particular the three valuations at every odd \(n\) are \(7,9,12\), respectively.
+\end{theorem}
+For \(c=2^m-1,\ m\ge1,\ k\ge m+2\), the printed Conjecture~5.6 of \cite{GMU} predicts exponent at least \(4\lfloor(k+1)/2\rfloor-2\). With \(m=3\) the three predicted exponents are \(10,10,14\). Already \(b_7(16)=5\,586\,084\) and \(b_7(64)=346\,264\,420\,529\,188\) give
+\[
+ D_{7,5}(1)=346\,264\,414\,943\,104\equiv896\pmod {1024}.
+\]
+Theorem~\ref{th:seven} identifies failures at three fixed scales and infinitely many arguments. It makes no assertion about other seven-color scales.
+
+The classical one-color dilation congruences go back to Churchhouse, R{\o}dseth and Gupta \cite{Churchhouse,Rodseth,Gupta}. In our notation the classical exponent at odd \(n\) is \(\lfloor3(k-1)/2\rfloor+2\) for \(k\ge2\) \cite[eq.~(1)]{RS}. Hence \(k=3\) already gives an infinite one-color family of failures. For example, the values \(b_1(4)=4,\ b_1(16)=36\) already contradict the modulus \(64\) predicted by Conjecture~5.6 at \(m=n=1,\ k=3\). Gawron, Miska and Ulas give recurrences for \(b_c\) and determine the valuations of individual \(b_{2^m-1}(n)\) \cite[Lem.~4.1 and Thm.~4.6]{GMU}. Sobolewski and Ulas subsequently describe these individual coefficients modulo 32 for \(m\ge3\) \cite[Thm.~5.5]{SU}. Residues modulo 32 do not determine the exponents in Theorem~\ref{th:seven}. Ulas's theorem for reciprocal powers of series with odd coefficients \cite[Thm.~2.1 in the author manuscript]{Ulas19} gives a fixed modulus when applied to an individual coefficient here. It does not supply the growing modulus or the first nonzero residue of a dilation difference. The \(p\)-ary results of Ulas and \.Zmija \cite{UZ} concern individual coefficients for odd primes. We have not located an earlier statement of the general even-color formula or of the three seven-color families. Even-section operators and weighted coefficient arguments for ordinary binary partitions appear in R{\o}dseth and Sellers \cite{RS} and Alkauskas \cite{Alk}. The accompanying audit records the scope of the search. Historical priority remains unconfirmed.
+
+\section{Even sections}
+Set \(y=(1-x)^{-1}\) and let \(\secop(\sum a_nx^n)=\sum a_{2n}x^n\). Coefficient multiplication gives
+\[
+ \secop(h(x^2)f(x))=h(x)\secop(f(x)),\qquad B_c(x)=y^c B_c(x^2).
+\]
+All polynomial coefficients below are taken in the indeterminate \(y\). Substitution embeds \(\Z[y,y^{-1}]\) in \(\Z[[x]]\), since \(x=1-y^{-1}\) in the rational function field. Put \(F_i(y)=\secop(y^i)\) for \(i\ge0\). The average of the \(i\)-th powers of \((1-z)^{-1}\) and \((1+z)^{-1}\), where \(z^2=x\), is \(F_i(y)\). These two quantities have sum \(2y\) and product \(y\), giving
+\begin{equation}\label{eq:F}
+ F_0=1,\quad F_1=y,\qquad F_{i+2}=2yF_{i+1}-yF_i.
+\end{equation}
+The average can be taken in \(\mathbb Q[[z]]\). The recurrence supplies integral coefficients. For \(i<0\), \(\secop(y^i)\) is a polynomial in \(x\), hence in \(y^{-1}\).
+
+\begin{lemma}\label{lem:F}
+Writing \(f_{i,j}=[y^j]F_i\), one has \(f_{i,j}=0\) unless \(j\le i\le2j\), and
+\[
+ 2^{\max(0,2j-i-1)}\mid f_{i,j}.
+\]
+Also \(F_i(1)=1\). The lowest two coefficients at even subscripts and the lowest coefficient at odd subscripts are
+\begin{align*}
+ f_{2a,a}&=(-1)^a,& f_{2a+1,a+1}&=(-1)^a(2a+1) &&(a\ge0),\\
+ f_{2a,a+1}&=(-1)^{a-1}2a^2 &&&&(a\ge1).
+\end{align*}
+\end{lemma}
+\begin{proof}
+The two initial rows satisfy the claims. For \(j\ge1\), equation~\eqref{eq:F} gives \(f_{i+2,j}=2f_{i+1,j-1}-f_{i,j-1}\). This propagates both support inequalities. The exponents in the two terms are at least \(1+\max(0,2j-i-4)\) and \(\max(0,2j-i-3)\), respectively, proving the divisibility. The constant term for \(i+2\) vanishes. Evaluation at one gives the constant sequence \(1\). At the three specified indices the recurrence, starting with \(F_1,F_2\), gives successively \(f_{2a,a}=-f_{2a-2,a-1}\), \(f_{2a+1,a+1}=2 f_{2a,a}- f_{2a-1,a}\), and \(f_{2a,a+1}=2 f_{2a-1,a}-f_{2a-2,a}\). The last identity uses \(2(2a-1)+2(a-1)^2=2a^2\), with \(f_{0,1}=0\).
+\end{proof}
+
+Let \(R_0=1\) and \(R_{j+1}=\secop(y^cR_j)\). Pulling \(B_c(x^2)\) through the section yields
+\begin{equation}\label{eq:section}
+ \secop^j B_c = B_c R_j(y),\qquad R_j(1)=1.
+\end{equation}
+The least degree of \(R_j\) is at least \(c-\lfloor c/2^j\rfloor\). In fact, a lower bound \(a\) on this degree gives the next bound \(\lceil(c+a)/2\rceil\) by Lemma~\ref{lem:F}, and \(R_0=1\) starts the induction. Thus \(P_j=y^{-c}R_j\) is an ordinary polynomial for \(j\ge s\). At earlier stages it is a Laurent polynomial. Define
+\begin{equation}\label{eq:A}
+ A f=\secop((2y-1)^c f),\qquad P_{j+1}=A P_j.
+\end{equation}
+Indeed \((1-x^2)^c y^{2c}=(2y-1)^c\), and pulling \((1-x^2)^c\) through \(\secop\) supplies the factor \(y^{-c}\). In particular \(A(y^i)=y^{-c}F_{2c+i}\) for \(i\ge0\). This is a polynomial, by the support bound.
+
+\section{The initial difference for an even color count}
+Use \(c=2^v u,\ v\ge1\) and \(\rho=2^{v+1}\) throughout this section. Define \(Q\) by \((2y-1)^c=1+\rho Q(y)\). Its nonconstant coefficients
+\(q_a=(-2)^a\binom ca/\rho\), taken to be zero for \(a>c\), satisfy
+\begin{equation}\label{eq:q}
+ \val(q_a)\ge a-\val(a)-1 \quad(q_a\ne0,\ a\ge1),\qquad
+ q_2=u(c-1)\ \text{is odd}.
+\end{equation}
+Indeed \(a\binom ca=c\binom{c-1}{a-1}\). The lower bound is nonnegative for \(a\ge1\), which also proves integrality. The constant term of \(Q\) is zero.
+
+Let \(\mathcal L\) be the additive group of integral Laurent polynomials \(f\) such that \(2^{j-1}\mid[y^j]f\) for \(j\ge2\).
+\begin{lemma}\label{lem:filter}
+If \(U\in\Z[y^{-1}]\), then \(\secop(QU)\in\mathcal L\). If \(f\in\mathcal L\), then \(2^j\mid[y^j]Af\) for every \(j\ge2\).
+\end{lemma}
+\begin{proof}
+For the first assertion, consider \(q_a y^i\) from a single product of monomials, where \(i\le a\). When \(i\le0\) the section has no positive powers of \(y\). Otherwise its coefficient at degree \(j\) has valuation at least
+\[
+ a-\val(a)-1+\max(0,2j-i-1).
+\]
+Here \(2\val(a)\le a\), by \(2t\le 2^t\) for \(t\ge0\). If \(a\ge2j-1\), the first term is at least \(j-1\). If \(a\le2j-2\), the sum is at least \(2j-2-\val(a)\ge j-1\). For the second assertion and an input degree \(i\ge0\), the valuation of the contribution is at least
+\[
+ \max(0,i-1)+\max(0,2j-i-1)\ge2j-2\ge j.
+\]
+This uses \([y^j]A(y^i)=f_{2c+i,c+j}\). For negative input degrees, use \(Af=\secop(f)+\rho\secop(Qf)\) on that part of \(f\). The first term has no positive powers and the first assertion applies to the second.
+\end{proof}
+
+Let \(U_j=\secop^j(1-x)^c\) and \(G_j=(P_j-U_j)/\rho\). Then \(U_j\in\Z[y^{-1}]\), \(G_0=0\), and
+\[
+ G_{j+1}=A G_j+\secop(QU_j).
+\]
+Lemma~\ref{lem:filter} proves \(G_j\in\mathcal L\), including integrality, by induction. Since \(2^{s-1}\le c<2^s\) and \(s\ge2\),
+\[
+ U_s=U_{s+1}=1,\qquad U_{s-1}=1+Nx,\qquad N=\binom{c}{2^{s-1}}\text{ is odd}.
+\]
+The index \(2^{s-1}\) is even. To see the parity of \(N\), factor \((1+x)^c\) modulo two as \((1+x^{2^{s-1}})(1+x)^{c-2^{s-1}}\). The second factor has degree less than \(2^{s-1}\).
+
+Put \(J=(P_{s+1}-P_s)/\rho=G_{s+1}-G_s\). For \(j\ge2\) its coefficient at degree \(j\), modulo \(2^j\), agrees with that of
+\begin{equation}\label{eq:H}
+ H=-N\secop(Qx)=N\secop\big(Q(y^{-1}-1)\big).
+\end{equation}
+Indeed \(A G_s-A G_{s-1}\) contributes zero modulo \(2^j\) to that coefficient. This one-step comparison is the reason only the top binary digit of \(c\) enters the starting level.
+
+For \(j\ge4\) every contribution to \([y^j]H\) is divisible by \(2^j\). For a nonzero unshifted term \(q_aF_a\) we have \(a\le2j\) and valuation at least \(\max(a,2j-1)-\val(a)-1\). If \(a<2j\), use \(2j\le2^{j-1}\) to get \(\val(a)\le j-2\). At \(a=2j\), use \(2j<2^j\) to get \(\val(a)\le j-1\). For a shifted term \(q_aF_{a-1}\), one has \(a\le2j+1<2^j\) and the lower bound \(\max(a,2j)-\val(a)-1\ge j\). The inequalities \(2j\le2^{j-1}\) for \(j\ge4\) follow by induction.
+
+For the two exceptional degrees, equation~\eqref{eq:F} gives every possible contribution:
+\begin{align*}
+ [y^2]H/N &= -2q_2+5q_3-4q_4+q_5 \equiv 2\pmod4,\\
+ [y^3]H/N &= -4q_3+12q_4-13q_5+6q_6-q_7 \equiv 0\pmod8.
+\end{align*}
+These are the coefficients of \(F_{a-1}-F_a\) for \(1\le a\le2j+1\). Equation~\eqref{eq:q} gives the requisite divisors \(4,2,16,16,64\) at \(a=3,4,5,6,7\). Multiplication by the odd \(N\) preserves both displayed residues.
+
+Write \(W\) for the integral polynomials \(f\) in \(\mathcal L\) with \(f(0)=f(1)=0\). They have the integral basis
+\[
+ E_i=2^{i-1}(y^i-y),\qquad i\ge2.
+\]
+Indeed, the coefficients of degree at least two determine their basis coordinates by division by \(2^{i-1}\). The two endpoint conditions then determine the constant and linear coefficients. For \(j\ge s\), \(P_j(1)=1\). On polynomials, the constant coefficient of \(Af\) is the constant coefficient of \(f\) times \(f_{2c,c}=(-1)^c=1\), by Lemma~\ref{lem:F}. Hence \(J(0)=J(1)=0\). In degree two we have \([y^2]J\equiv2\bmod4\), and in every degree \(j\ge3\) we have \(2^j\mid[y^j]J\). Since \(J\) is an ordinary polynomial, these congruences and both endpoint conditions put \((J-E_2)/2\) in \(W\). This proves
+\begin{equation}\label{eq:start}
+ P_{s+1}-P_s\in\rho(E_2+2W).
+\end{equation}
+
+\section{Propagation and recovery of the valuation}
+For \(f\in W\), \(Af\) vanishes at zero and one. The nonnegative-degree bound in Lemma~\ref{lem:filter} actually gives \(2^{2j-2}\mid[y^j]Af\) for every \(j\ge2\). Thus \(A W\subseteq2W\). Moreover
+\begin{equation}\label{eq:prop}
+ (A/2)(E_2+2W)\subseteq E_2+2W .
+\end{equation}
+To verify this it suffices to use the input \(E_2\), because \((A/2)W\subseteq W\). For \(j\ge3\), \(2j-2\ge j+1\), so the \(E_j\) coordinate of \((A/2)E_2\) is even. Its \(E_2\) coordinate is
+\[
+ \frac{f_{2c+2,c+2}-f_{2c+1,c+2}}{2}.
+\]
+The first numerator term is \((-1)^c2(c+1)^2\), and the second is divisible by four by Lemma~\ref{lem:F}. The coordinate is odd since \(c\) is even. This proves \eqref{eq:prop}.
+
+Induction from \eqref{eq:start} gives \(P_{k+1}-P_k\in2^{k-s}\rho(E_2+2W)\) for \(k\ge s\). Every coefficient of every element of \(W\) is even. Dividing this difference by \(2^{k-s+v+2}\) therefore gives an integral polynomial congruent to \(y^2-y\) modulo two. Equation~\eqref{eq:section} supplies the factor \(B_c y^c\). It is \(1\) modulo two because
+\(\prod_{j\ge0}(1+x^{2^j})=(1-x)^{-1}\), by uniqueness of binary expansion. Finally \(y^2-y=x/(1-x)^2\) has coefficient \(n\) at \(x^n\). This proves exact valuation \(k-s+v+2=k+1-d\) for odd \(n\). For \(n=2^h q,\ q\) odd, use \(L_{c,k}(n)=L_{c,k+h}(q)\). For \(k\ge s+1\) the two summands in \(D_{c,k}=L_{c,k}+L_{c,k-1}\) have valuations differing by one. Removing the smaller power of two leaves an odd integer. This proves Theorem~\ref{th:even}.
+
+\section{A finite polynomial proof for seven colors}
+We use the zero-residue case of Gawron, Miska and Ulas's section numerator \cite[Lem.~4.7]{GMU}. In their notation \(H_j=h_{0,j,c}\). We include the recurrence and its proof so that the certificates can be reproduced from the partition product. Let \(H_0=1\) and
+\begin{equation}\label{eq:num}
+ H_{j+1}=\secop\big((1+x)^{c(j+1)}H_j\big),\qquad
+ \secop^j B_c=B_c\,y^{cj}H_j(x).
+\end{equation}
+For the identity, substitute \(B_c=y^c B_c(x^2)\) and \(y=(1+x)/(1-x^2)\) into one section. Both factors depending only on \(x^2\) pull through. Induction from \(j=0\) proves \eqref{eq:num}.
+
+Set \(c=7,\ l=k-1\) and \(J_l=H_{l+2}-(1-x)^{14}H_l\). Table~\ref{tab:seven} lists every nonzero coefficient of \(J_l\bmod 2^{e+1}\). Each has residue \(2^e\).
+\begin{table}[htbp]
+\centering
+\caption{Nonzero residue positions of the seven-color numerator difference.}\label{tab:seven}
+\smallskip
+\begin{tabular}{rrrl}
+\toprule
+\(l\)&\(e\)&degree checked&degrees with nonzero residue\\
+\midrule
+4&7&35&\(1,2,33,34\)\\
+5&9&42&\(1,9,33,41\)\\
+6&12&49&\(1,\ldots,16\) and \(33,\ldots,48\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+Here are full instructions to verify the finite arithmetic. Start with the coefficient vector \((1)\). At step \(j+1\) convolve the current vector with the binomial row \(\binom{7(j+1)}{a}\), then retain entries \(0,2,4,\ldots\). Save rows \(0\) through \(8\). For each displayed \(l\), subtract row \(l\) convolved with \((-1)^a\binom{14}a\) from row \(l+2\), supplying zeros off the supports, and reduce every entry. The sum of the two degrees before section gives the bound \(\lfloor(\deg H_j+7(j+1))/2\rfloor\). Direct iteration gives row lengths for \(j=4,\ldots,8\) are \(22,29,36,43,50\). The table covers the full polynomials.
+
+The same degrees and residues occur in \(2^e x(1-x)^{7l+5}\). This follows by factoring \((1+x)^r\) modulo two according to the binary digits of \(r=33,40,47\). Consequently \eqref{eq:num} gives, coefficientwise,
+\[
+ \secop^{l+2} B_7-\secop^l B_7
+ =B_7 y^{7(l+2)}J_l
+ \equiv 2^e(B_7y^7)\,x y^2
+ \equiv 2^e x y^2\pmod {2^{e+1}}.
+\]
+Taking the coefficient of \(x^n\) proves Theorem~\ref{th:seven}. An independently executable check uses one geometric factor for each size and color. Retaining indices through \(64\) recovers the two seven-color counts quoted in Section~1.
+
+\section*{Verification, data and use of AI}
+The supplement contains the Lean 4 proofs, exact integer certificates, two coefficient algorithms and reproduction instructions. Its finite product assigns one geometric factor to each color and size. Lean proves that its coefficients stabilize to the counts used in the theorems. The declaration \texttt{universal\_seed} verifies the initial identity for every even \(c\). The final valuation theorem discharges its hypotheses and covers every positive argument. The seven-color residue calculations are recomputed inside Lean.
+
+The author set the research goal, requested a proof for an arbitrary even color count and directed checks against the published conjectures and prior literature. The author reports using OpenAI Codex and GPT-6.2 Sol. The AI generated the mathematical arguments and certificates, wrote the Lean proofs, and drafted and audited the manuscript under the author's direction. Lean replayed all sixteen proof modules. Nanoda, a separately implemented kernel, checked the exported terms for thirty selected declarations and their dependencies. These checks establish the encoded statements relative to the stated axioms. The supplement's \texttt{RESEARCH\_PROCESS.md} records the corrected source reading, prompt excerpts, timing, available usage data and limits of verification.
+
+\section*{Statements and declarations}
+\textit{Data and code availability.} The \href{https://sarveshkapre.com/research/exact-dilation-valuations/proofs.zip}{electronic supplement} provides the formal proofs, computation scripts and certificate tables.
+\par\noindent\textit{Funding and computing support.} No project-specific research funding or grants were received. OpenAI provided complimentary Codex credits through general product access. The research was conducted in a personal capacity.
+\par\noindent\textit{Competing interests.} The author is employed by OpenAI, whose Codex was used extensively in this research.
+\par\noindent\textit{License.} The manuscript and certificate tables are licensed under CC BY 4.0. The original code and Lean proofs are licensed under MIT.
+\begin{thebibliography}{10}
+\bibitem{Alk} G. Alkauskas, Generalization of the R{\"o}dseth--Gupta theorem on binary partitions, \emph{Lith. Math. J.} \textbf{43} (2003), 103--110. \href{https://doi.org/10.1023/A:1024221703850}{doi:10.1023/A:1024221703850}.
+\bibitem{Churchhouse} R.~F. Churchhouse, Congruence properties of the binary partition function, \emph{Proc. Cambridge Philos. Soc.} \textbf{66} (1969), 371--376. \href{https://doi.org/10.1017/S0305004100045072}{doi:10.1017/S0305004100045072}.
+\bibitem{GMU} M. Gawron, P. Miska and M. Ulas, Arithmetic properties of coefficients of power series expansion of \(\prod_{n=0}^{\infty}(1-x^{2^n})^t\) (with an appendix by Andrzej Schinzel), \emph{Monatsh. Math.} \textbf{185} (2018), 307--360. \href{https://doi.org/10.1007/s00605-017-1041-2}{doi:10.1007/s00605-017-1041-2}.
+\bibitem{Gupta} H. Gupta, Proof of the Churchhouse conjecture concerning binary partitions, \emph{Proc. Cambridge Philos. Soc.} \textbf{70} (1971), 53--56.
+\bibitem{Rodseth} {\O}. R{\o}dseth, Some arithmetical properties of \(m\)-ary partitions, \emph{Proc. Cambridge Philos. Soc.} \textbf{68} (1970), 447--453.
+\bibitem{RS} {\O}.~J. R{\o}dseth and J.~A. Sellers, Binary partitions revisited, \emph{J. Combin. Theory Ser. A} \textbf{98} (2002), 33--45. \href{https://doi.org/10.1006/jcta.2001.3223}{doi:10.1006/jcta.2001.3223}.
+\bibitem{SU} B. Sobolewski and M. Ulas, Values of binary partition function represented by a sum of three squares, \emph{Results Math.} \textbf{78} (2023), article~188. \href{https://doi.org/10.1007/s00025-023-01966-8}{doi:10.1007/s00025-023-01966-8}.
+\bibitem{Ulas19} M. Ulas, 2-adic valuations of coefficients of certain integer powers of formal power series, \emph{Int. J. Number Theory} \textbf{15} (2019), 723--762. \href{https://doi.org/10.1142/S1793042119500386}{doi:10.1142/S1793042119500386}.
+\bibitem{UZ} M. Ulas and B. \.Zmija, On \(p\)-adic valuations of colored \(p\)-ary partitions, \emph{Monatsh. Math.} \textbf{188} (2019), 351--368. \href{https://doi.org/10.1007/s00605-018-1227-2}{doi:10.1007/s00605-018-1227-2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+Cold source-only preparation and build
+Compiler: Lean 4.36.0, 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Initial state: new directory; source-only vendor archive; no project or dependency .olean files.
+Final command: lake build PublishedStatements
+Observed result: Build completed successfully (6485 jobs).
+Distinct non-project module build names in the captured output: 3219
+First-party modules compiled from source: Certificate, Dilation, EvenColors, PartitionSeries, Propagation, PublishedStatements, SectionBasis, Seeds, Seven, StartArithmetic, StartupFilter, StartupResidue, StartupRows, StartupSeries, StartupWeights, UniversalSeed
+make check: both deterministic integer reports matched, all 16 modules replayed, 30 axiom allowlists passed.
+make independent: Rust Nanoda accepted 20,887 declarations, matching the separate cache-assisted run.

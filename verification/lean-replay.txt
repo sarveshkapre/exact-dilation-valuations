@@ -1,0 +1,18 @@
+replaying Certificate
+replaying EvenColors
+replaying PartitionSeries
+replaying SectionBasis
+replaying StartArithmetic
+replaying Seven
+replaying Propagation
+replaying Seeds
+replaying StartupSeries
+replaying StartupWeights
+replaying StartupFilter
+replaying StartupResidue
+replaying StartupRows
+replaying UniversalSeed
+replaying Dilation
+replaying PublishedStatements
+replaying Dilation with --fresh
+replaying PublishedStatements with --fresh

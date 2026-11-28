@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript when using the mathematical results or proof artifacts."
+title: "Exact Dilation Valuations for Colored Binary Partitions"
+type: software
+version: 1.0.0
+authors:
+  - family-names: Kapre
+    given-names: Sarvesh
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-9326-9895"
+url: "https://sarveshkapre.com"
+license:
+  - MIT
+  - CC-BY-4.0
+preferred-citation:
+  type: manuscript
+  title: "Exact Dilation Valuations for Colored Binary Partitions"
+  authors:
+    - family-names: Kapre
+      given-names: Sarvesh
+      orcid: "https://orcid.org/0009-0002-9326-9895"
+  year: 2026

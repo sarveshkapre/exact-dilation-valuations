@@ -1,0 +1,22 @@
+# Local builds and editor state
+/.lake/
+/build/
+/vendor/
+/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.aux
+*.out
+*.log
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+# Local credentials and submission correspondence
+.env
+.env.*
+/author/
+/private/
+*.pem
+*.key

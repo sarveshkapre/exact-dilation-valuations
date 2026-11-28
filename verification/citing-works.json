@@ -1,0 +1,68 @@
+{
+  "retrieved_date": "2026-11-27",
+  "index": "OpenAlex",
+  "work": "W2594833577",
+  "matched": 12,
+  "records": [
+    {
+      "display_name": "On arithmetic properties of binary partition polynomials",
+      "doi": "https://doi.org/10.1016/j.aam.2019.07.001",
+      "publication_year": 2019
+    },
+    {
+      "display_name": "Log-concavity of the restricted partition function pA(n,k) and the new Bessenrodt-Ono type inequality",
+      "doi": "https://doi.org/10.1016/j.jnt.2023.04.001",
+      "publication_year": 2023
+    },
+    {
+      "display_name": "On p-adic valuations of colored p-ary partitions",
+      "doi": "https://doi.org/10.1007/s00605-018-1227-2",
+      "publication_year": 2018
+    },
+    {
+      "display_name": "Partitions in real quadratic fields",
+      "doi": "https://doi.org/10.1002/mana.202300480",
+      "publication_year": 2024
+    },
+    {
+      "display_name": "On p-adic valuations of certain m colored p-ary partition functions",
+      "doi": "https://doi.org/10.1007/s11139-020-00256-z",
+      "publication_year": 2020
+    },
+    {
+      "display_name": "Settling some sum suppositions",
+      "doi": "https://doi.org/10.1007/s10474-018-0886-8",
+      "publication_year": 2018
+    },
+    {
+      "display_name": "2-Adic valuations of coefficients of certain integer powers of formal power series",
+      "doi": "https://doi.org/10.1142/s1793042119500386",
+      "publication_year": 2019
+    },
+    {
+      "display_name": "Values of Binary Partition Function Represented by a Sum of Three Squares",
+      "doi": "https://doi.org/10.1007/s00025-023-01966-8",
+      "publication_year": 2023
+    },
+    {
+      "display_name": "Proof of the Gawron-Miska-Ulas conjecture concerning unboundedness of coefficients of power series expansion of $\\prod_{n=0}^{\\infty}(1-x^{2^{n}})^m$",
+      "doi": "https://doi.org/10.48550/arxiv.2606.25825",
+      "publication_year": 2026
+    },
+    {
+      "display_name": "Unboundedness of the Coefficients of Higher Powers of a Unimodular Power Series",
+      "doi": "https://doi.org/10.48550/arxiv.2606.28411",
+      "publication_year": 2026
+    },
+    {
+      "display_name": "2-adic Valuations of Coefficients of the Fifth and Ninth Powers of the Thue--Morse Generating Function",
+      "doi": "https://doi.org/10.48550/arxiv.2606.28718",
+      "publication_year": 2026
+    },
+    {
+      "display_name": "Powers of the Thue--Morse Series: 2-Adic Valuations and Automatic Odd Parts",
+      "doi": "https://doi.org/10.48550/arxiv.2609.16966",
+      "publication_year": 2026
+    }
+  ]
+}

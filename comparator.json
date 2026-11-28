@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DilationChallenge.even",
+    "DilationChallenge.sharp",
+    "DilationChallenge.printed55",
+    "DilationChallenge.sevenResidues",
+    "DilationChallenge.printed56False"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Exact Dilation Valuations for Colored Binary Partitions
+  description: Exact adjacent and two-step valuations for all positive even color counts, sharp thresholds, and three seven-color congruences.
+  authors: [Sarvesh Kapre]
+  responsible_maintainers: [Sarvesh Kapre]
+  license: MIT
+repository:
+  role: substantive-development
+sources:
+  - title: Exact Dilation Valuations for Colored Binary Partitions
+    authors: [Sarvesh Kapre]
+    type: original-proof
+    location: "manuscript/dilation.tex, Theorems 1 and 2, Sections 1–5"
+    relationship: formalizes
+    note: Mathematical arguments and formalization generated using AI under human direction. Historical priority unconfirmed.
+  - title: "Arithmetic properties of coefficients of power series expansion of ∏ from n=0 to infinity of (1−x^(2^n))^t (with an appendix by Andrzej Schinzel)"
+    authors: [Maciej Gawron, Piotr Miska, Maciej Ulas]
+    id: "https://doi.org/10.1007/s00605-017-1041-2"
+    type: article
+    location: Conjectures 5.5 and 5.6 and Lemmas 4.4 and 4.7
+    relationship: background
+    note: The checked specializations prove the printed 5.5 and disprove the quantified 5.6. The classical one-color counterexample predates the present work.
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11P83, 05A17, 11P81]
+status:
+  scope: All statements of both main theorems, the universal even-color initial identity, sharp thresholds, and both printed-conjecture conclusions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BinaryDilation.even_color_valuations
+      file: Dilation.lean
+      sorry_count: 0
+    - declaration: BinaryDilation.Basis.universal_seed
+      file: UniversalSeed.lean
+      sorry_count: 0
+    - declaration: BinaryDilation.Basis.threshold_sharp
+      file: StartArithmetic.lean
+      sorry_count: 0
+    - declaration: BinaryDilation.conjecture_5_5_product
+      file: Dilation.lean
+      sorry_count: 0
+    - declaration: BinaryDilation.seven_odd
+      file: Seven.lean
+      sorry_count: 0
+    - declaration: BinaryDilation.published56_false
+      file: PublishedStatements.lean
+      sorry_count: 0
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.2 Sol (author-reported, project level)"]
+      framework: OpenAI Codex
+      tool_setup: Lean 4 and Lake, finite integer calculations in Python, and independently implemented Nanoda kernel.
+      prompting_notes: Research selection, development, error correction and focused human prompts are documented in RESEARCH_PROCESS.md.
+    - method: manual
+      tool_setup: Human direction, requests for generalization and source checks, authorship and disclosure decisions.
+  spend_usd: Project-specific billed value and estimate unavailable. General-product complimentary Codex credits were used.
+  notes: Six paper-specific tasks account for 1h 43m 02s of elapsed time. This excludes the earlier wider discovery campaign.
+fidelity:
+  divergences: Exact valuations require a positive argument. The original divisibility includes zero. The theorem treats every positive even color count. The seven-color result covers three scales and all odd arguments.
+review:
+  status: agent-reviewed
+  notes: Separate audit in the same AI-assisted project, Lean kernel replays and a second kernel. Human peer review and historical priority have not been established.
+alignment:
+  namespace: BinaryDilation
+  statements:
+    - {source: "Finite-product definition", lean: BinaryDilation.count_from_product, module: PartitionSeries, status: proved}
+    - {source: "Section 3 starting identity", lean: BinaryDilation.Basis.universal_seed, module: UniversalSeed, status: proved}
+    - {source: "Theorem 1, both valuations", lean: BinaryDilation.even_color_valuations, module: Dilation, status: proved}
+    - {source: "Section 1 sharp thresholds", lean: BinaryDilation.Basis.threshold_sharp, module: StartArithmetic, status: proved}
+    - {source: "Printed Conjecture 5.5, finite products", lean: BinaryDilation.conjecture_5_5_product, module: Dilation, status: proved}
+    - {source: "Theorem 2, all-index residues", lean: BinaryDilation.seven_families, module: Seven, status: proved}
+    - {source: "Theorem 2, all odd-index valuations", lean: BinaryDilation.seven_odd, module: Seven, status: proved}
+    - {source: "Negation of printed Conjecture 5.6", lean: BinaryDilation.published56_false, module: PublishedStatements, status: proved}
