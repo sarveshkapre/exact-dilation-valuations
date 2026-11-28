@@ -8,7 +8,7 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "Dilation"
-roots = ["PublishedStatements", "Dilation", "PartitionSeries", "Seven", "Certificate", "EvenColors", "SectionBasis", "Propagation", "Seeds", "StartArithmetic", "StartupSeries", "StartupWeights", "StartupFilter", "StartupResidue", "StartupRows", "UniversalSeed"]
+roots = ["PublishedStatements", "Dilation", "PartitionSeries", "Seven", "Certificate", "EvenColors", "SectionBasis", "Propagation", "Seeds", "StartArithmetic", "StartupSeries", "StartupWeights", "StartupFilter", "StartupResidue", "StartupRows", "UniversalSeed", "SevenLift"]
 
 [[lean_lib]]
 name = "DilationStatements"

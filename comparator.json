@@ -6,7 +6,8 @@
     "DilationChallenge.sharp",
     "DilationChallenge.printed55",
     "DilationChallenge.sevenResidues",
-    "DilationChallenge.printed56False"
+    "DilationChallenge.printed56False",
+    "DilationChallenge.sevenAllScales"
   ],
   "permitted_axioms": [
     "propext",

@@ -1,10 +1,10 @@
 # Exact Dilation Valuations for Colored Binary Partitions
 
-[Palomar mechanical preflight](https://github.com/sarveshkapre/exact-dilation-valuations/actions/runs/46130785883) · [Paper and version history](https://sarveshkapre.com/papers/exact-dilation-valuations/) · [PDF](https://sarveshkapre.com/papers/exact-dilation-valuations/exact-dilation-valuations.pdf) · [Technical article](https://sarveshkapre.com/blogs/exact-dilation-valuations/) · [BibTeX](CITATION.bib)
+[Earlier five-statement Palomar preflight](https://github.com/sarveshkapre/exact-dilation-valuations/actions/runs/46130785883) · [Paper and version history](https://sarveshkapre.com/papers/exact-dilation-valuations/) · [PDF](https://sarveshkapre.com/papers/exact-dilation-valuations/exact-dilation-valuations.pdf) · [Technical article](https://sarveshkapre.com/blogs/exact-dilation-valuations/) · [BibTeX](CITATION.bib)
 
 **Sarvesh Kapre** · Independent Researcher · [ORCID](https://orcid.org/0009-0002-9326-9895) · [Author website](https://sarveshkapre.com)
 
-This repository contains the paper, Lean proofs and exact computational certificates for two conjectures of Gawron, Miska and Ulas. Conjecture 5.5 follows from an exact valuation formula for every positive even number of colors. Three infinite seven-color families contradict Conjecture 5.6. The classical one-color obstruction is credited separately. [Read the manuscript](manuscript/dilation.pdf) · [Original conjectures, Section 5](https://doi.org/10.1007/s00605-017-1041-2)
+This repository contains the paper, Lean proofs and exact computational certificates for two conjectures of Gawron, Miska and Ulas. Conjecture 5.5 follows from an exact valuation formula for every positive even number of colors. The exact seven-color valuation at every scale from five onward identifies four scales where every odd argument contradicts Conjecture 5.6. The classical one-color obstruction is credited separately. [Read the manuscript](manuscript/dilation.pdf) · [Original conjectures, Section 5](https://doi.org/10.1007/s00605-017-1041-2)
 
 ## What the conjectures predict
 
@@ -32,15 +32,18 @@ At $c=2^m$ we have $d=0$ and $s=m+1$. The second identity proves the published 5
 
 ## What happens with seven colors
 
-For every odd positive argument, three exact powers contradict the corresponding prediction of 5.6 with $m=3$.
+For $k\ge5$ and $n>0$, let $h=\nu_2(n)$. Theorem 2 gives
+$$\nu_2(D_{7,k}(n))=\left\lfloor\frac{5(k+h)-11}{2}\right\rfloor.$$
+Increasing the scale by two adds exactly five to the exponent. Here are all the scales where the predicted lower bound fails for every odd positive argument. [All-scale Lean proof](SevenLift.lean)
 
 | Scale $k$ | Pair of indices compared | Predicted minimum exponent | Proven exact exponent |
 |---:|---|---:|---:|
 | 5 | $64n$ and $16n$ | 10 | 7 |
 | 6 | $128n$ and $32n$ | 10 | 9 |
 | 7 | $256n$ and $64n$ | 14 | 12 |
+| 9 | $1024n$ and $256n$ | 18 | 17 |
 
-At $n=1$ and $k=5$, the two counts are **346,264,420,529,188** and **5,586,084**. Their difference leaves **896 modulo 1,024**, where the conjecture predicts zero. The proof gives more than this example. At each of the three scales it proves $D_{7,k}(n)\equiv 2^e n\pmod{2^{e+1}}$ for every natural $n$, where $e$ is the final column. Every odd $n$ therefore witnesses the corresponding failure. Other seven-color scales are outside this result. The older one-color counterexamples follow from the Churchhouse–Rødseth–Gupta theory. Historical priority for the even-color and seven-color formulas remains unconfirmed. [Seven-color certificates](Seven.lean) · [Quantified disproof](PublishedStatements.lean) · [Prior work](PRIOR_WORK.md)
+At $n=1$ and $k=5$, the two counts are **346,264,420,529,188** and **5,586,084**. Their difference leaves **896 modulo 1,024**, where the conjecture predicts zero. The first three scales admit direct polynomial certificates. Two alternating systems of coefficient congruences propagate exactness to every later scale. The older one-color counterexamples follow from the Churchhouse–Rødseth–Gupta theory. Historical priority for the even-color and seven-color formulas remains unconfirmed. [Seven-color certificates](Seven.lean) · [Quantified disproof](PublishedStatements.lean) · [Prior work](PRIOR_WORK.md)
 
 ## How the proof works
 
@@ -51,7 +54,7 @@ At $n=1$ and $k=5$, the two counts are **346,264,420,529,188** and **5,586,084**
 
 ## Formal verification and reproduction
 
-The original cold build compiled all sixteen mathematical modules with Lean 4.36.0 and pinned mathlib. Lean replayed each module. A separately implemented Rust kernel, Nanoda, accepted the 20,887-declaration proof closure for thirty selected results. Their transitive axioms lie within propositional extensionality, classical choice and quotient soundness. The five-statement challenge and solution are also supplied. Its only placeholders are in the statement-only challenge template. The standalone Comparator CLI was unavailable for this release. [Verification record](verification/RESULTS.md) · [Statement interface](verification/statement-interface.md) · [Theorem map](formalization.yaml)
+Version 1.1.0 adds the all-scale proof to the seventeen mathematical modules. The independent kernel checks 34 selected declarations and their dependencies. The updated challenge and solution expose six theorem statements in terms of finite partition products. [Verification record](verification/RESULTS.md) · [Statement interface](verification/statement-interface.md) · [Theorem map](formalization.yaml)
 
 Run the following from a fresh checkout or an extracted reproducibility package. The Python checks require only the standard library.
 

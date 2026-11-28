@@ -83,3 +83,7 @@ No project-specific research funding or grants were received. OpenAI provided co
 | Nanoda and independent integer checks | A separately implemented kernel accepted the exported proof closure for 30 selected declarations. Two deterministic Python programs independently recompute numerical evidence. No Python result is an axiom of the Lean proofs. |
 
 No independent human peer review or proof of historical priority is claimed. The process disclosure follows the public-reporting principles in AGMAI's September recommendations for AI labs, adapted for a personal research project. The manuscript, theorem correspondence and numerical evidence give readers the mathematical argument; the selected prompts and corrected results document how it arose. [AGMAI recommendations](https://agmai.org/general-sep29/) · [Formalization metadata](formalization.yaml) · [Proof audit](AUDIT.md)
+
+## All-scale extension in version 1.1.0
+
+After inspecting the initial three scales, the author requested a proof that the exponent increases by exactly five every two scales for all k ≥ 5, including a Lean verification. Polynomial computations through scale 64 suggested the rule. Codex developed the alternating weighted coefficient classes, the induction and the formal proof. Factoring the argument into its odd part and a power of two extends the theorem to every positive input. The verification record covers the released sources. The earlier usage totals above cover the earlier investigation.

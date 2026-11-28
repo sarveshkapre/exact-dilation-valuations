@@ -1,0 +1,43 @@
+'BinaryDilation.count_from_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.evenPart_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.unitParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.coeff_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPartitionCongruences.entry_support' depends on axioms: [propext, Quot.sound]
+'BinaryPartitionCongruences.entry_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Basis.edge_entries' depends on axioms: [propext, Quot.sound]
+'BinaryDilation.Basis.F_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Basis.A_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Basis.normalized_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Basis.top_choose_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Basis.principal_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Basis.principal_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Basis.positive_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Basis.state_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Basis.startup_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Basis.universal_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Basis.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Basis.threshold_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Basis.seed_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Basis.sample_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.even_color_valuations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.conjecture_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.conjecture_5_5_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.Numerator.finite_identities' depends on axioms: [propext]
+'BinaryDilation.seven_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.seven_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.counterexample_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.seven_refutes_predicted_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.published56_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.SevenLift.seven_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.SevenLift.seven_gain_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.SevenLift.seven_gain_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDilation.SevenLift.seven_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 34 explicit declarations.
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 21003 declarations with no errors
+Independent Nanoda verification passed.

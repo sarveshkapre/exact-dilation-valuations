@@ -44,4 +44,8 @@ theorem printed56False :
       count (2^m-1) (2^(k+1)*n) ≡ count (2^m-1) (2^(k-1)*n)
         [ZMOD (2:ℤ)^(4*((k+1)/2)-2)]) := by sorry
 
+theorem sevenAllScales {k n : ℕ} (hk : 5 ≤ k) (hn : 0 < n) :
+    padicValInt 2 (count 7 (2^(k+1)*n) - count 7 (2^(k-1)*n)) =
+      (5*(k + padicValInt 2 n)-11)/2 := by sorry
+
 end DilationChallenge

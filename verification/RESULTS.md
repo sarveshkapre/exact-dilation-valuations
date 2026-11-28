@@ -1,5 +1,11 @@
 # Verification record
 
+## Version 1.1.0
+
+All seventeen mathematical modules and the six-statement finite-product interface compiled from the release sources against the pinned dependency cache. The declaration audit checked 34 results, including the all-argument valuation. Nanoda accepted 21,003 declarations in the combined export with the three allowed axioms. [Independent replay](v1.1.0-independent.txt)
+
+## Earlier editions
+
 Release 1.0.0, prepared locally on 27 November 2026 (Pacific time). The exact set of formal sources checked is recorded in [checked-sources.sha256](checked-sources.sha256). Platform-specific verifier fingerprints are in [toolchain.json](toolchain.json).
 
 | Check | Observed result |

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the manuscript when using the mathematical results or proof artifacts."
 title: "Exact Dilation Valuations for Colored Binary Partitions"
 type: software
-version: 1.0.1
+version: 1.1.0
 authors:
   - family-names: Kapre
     given-names: Sarvesh

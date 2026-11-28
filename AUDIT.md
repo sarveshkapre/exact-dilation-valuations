@@ -65,3 +65,7 @@ The published article, §5, uses a fixed positive integer m, all natural n and a
 - **Trust boundary.** The 16 project modules were rebuilt without project object files and replayed individually by Lean. The released declaration list includes the published-statement bridge. Nanoda, a separately implemented Rust kernel, checked the exported proof terms and dependencies for that list under an allowlist of three standard axioms. Standalone numerical checks, bibliographic comparisons, authorship and the typeset English are outside the formal theorem statements. [Verification evidence](verification/RESULTS.md)
 
 Separate audit within the same AI-assisted project. External peer review and historical priority are independent questions.
+
+## Version 1.1.0
+
+The new theorem is stated for every positive argument. The normalized polynomial has zero constant term and value zero at one. The two weighted congruence classes alternate under even sections. The nonzero parity at odd arguments supplies exactness. The finite-product interface proves the same floor formula independently of the statement template. [Proof](SevenLift.lean) · [Interface](Solution.lean)

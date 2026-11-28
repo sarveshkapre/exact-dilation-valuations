@@ -1,7 +1,7 @@
 PYTHON ?= python3
 TECTONIC ?= tectonic
 SOURCE_DATE_EPOCH ?= 1795737600
-MODULES = Certificate EvenColors PartitionSeries SectionBasis StartArithmetic Seven Propagation Seeds StartupSeries StartupWeights StartupFilter StartupResidue StartupRows UniversalSeed Dilation PublishedStatements
+MODULES = Certificate EvenColors PartitionSeries SectionBasis StartArithmetic Seven Propagation Seeds StartupSeries StartupWeights StartupFilter StartupResidue StartupRows UniversalSeed Dilation SevenLift PublishedStatements
 
 .PHONY: check lean certificates replay axioms independent fresh paper
 check: certificates replay axioms

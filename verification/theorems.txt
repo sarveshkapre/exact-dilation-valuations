@@ -28,3 +28,7 @@ BinaryDilation.seven_odd
 BinaryDilation.counterexample_5_6
 BinaryDilation.seven_refutes_predicted_moduli
 BinaryDilation.published56_false
+BinaryDilation.SevenLift.seven_all
+BinaryDilation.SevenLift.seven_gain_five
+BinaryDilation.SevenLift.seven_gain_positive
+BinaryDilation.SevenLift.seven_valuation
