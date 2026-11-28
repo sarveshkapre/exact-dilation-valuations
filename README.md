@@ -1,6 +1,6 @@
 # Exact Dilation Valuations for Colored Binary Partitions
 
-[Paper and version history](https://sarveshkapre.com/papers/exact-dilation-valuations/) · [PDF](https://sarveshkapre.com/papers/exact-dilation-valuations/exact-dilation-valuations.pdf) · [Technical article](https://sarveshkapre.com/blogs/exact-dilation-valuations/) · [BibTeX](CITATION.bib)
+[Palomar mechanical preflight](https://github.com/sarveshkapre/exact-dilation-valuations/actions/runs/46130785883) · [Paper and version history](https://sarveshkapre.com/papers/exact-dilation-valuations/) · [PDF](https://sarveshkapre.com/papers/exact-dilation-valuations/exact-dilation-valuations.pdf) · [Technical article](https://sarveshkapre.com/blogs/exact-dilation-valuations/) · [BibTeX](CITATION.bib)
 
 **Sarvesh Kapre** · Independent Researcher · [ORCID](https://orcid.org/0009-0002-9326-9895) · [Author website](https://sarveshkapre.com)
 
