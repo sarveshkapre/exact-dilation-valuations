@@ -11,7 +11,8 @@ repository:
 sources:
   - title: Exact Dilation Valuations for Colored Binary Partitions
     authors: [Sarvesh Kapre]
-    type: original-proof
+    type: preprint
+    id: "https://sarveshkapre.com/papers/exact-dilation-valuations/"
     location: "manuscript/dilation.tex, Theorems 1 and 2, Sections 1–5"
     relationship: formalizes
     note: Mathematical arguments and formalization generated using AI under human direction. Historical priority unconfirmed.
