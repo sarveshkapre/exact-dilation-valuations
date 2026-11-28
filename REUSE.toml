@@ -1,13 +1,13 @@
 version = 1
 
 [[annotations]]
-path = ["*.lean", "certificates/*.py", "tools/*.py", "Makefile", "lakefile.toml", "comparator.json"]
+path = ["*.lean", "certificates/*.py", "tools/*.py", "Makefile", "lakefile.toml", "comparator.json", ".github/workflows/palomar-preflight.yml"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Sarvesh Kapre"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = ["manuscript/*", "certificates/*.json", "RESEARCH_PROCESS.md", "AUDIT.md", "PRIOR_WORK.md"]
+path = ["manuscript/*", "certificates/*.json", "RESEARCH_PROCESS.md", "AUDIT.md", "PRIOR_WORK.md", "CITATION.bib"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Sarvesh Kapre"
 SPDX-License-Identifier = "CC-BY-4.0"

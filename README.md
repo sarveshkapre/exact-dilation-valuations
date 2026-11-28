@@ -1,5 +1,7 @@
 # Exact Dilation Valuations for Colored Binary Partitions
 
+[Paper and version history](https://sarveshkapre.com/papers/exact-dilation-valuations/) · [PDF](https://sarveshkapre.com/papers/exact-dilation-valuations/exact-dilation-valuations.pdf) · [Technical article](https://sarveshkapre.com/blogs/exact-dilation-valuations/) · [BibTeX](CITATION.bib)
+
 **Sarvesh Kapre** · Independent Researcher · [ORCID](https://orcid.org/0009-0002-9326-9895) · [Author website](https://sarveshkapre.com)
 
 This repository contains the paper, Lean proofs and exact computational certificates for two conjectures of Gawron, Miska and Ulas. Conjecture 5.5 follows from an exact valuation formula for every positive even number of colors. Three infinite seven-color families contradict Conjecture 5.6. The classical one-color obstruction is credited separately. [Read the manuscript](manuscript/dilation.pdf) · [Original conjectures, Section 5](https://doi.org/10.1007/s00605-017-1041-2)
@@ -74,4 +76,4 @@ The two Python computations provide independent arithmetic evidence. The Lean th
 
 The author directed the project and reports using OpenAI Codex and GPT-6.2 Sol. The AI generated mathematical arguments, formalizations and computational checks and helped draft and audit the manuscript. This work has not received independent human peer review. The author is employed by OpenAI and conducted the research in a personal capacity. Computational support included complimentary Codex credits through general product access. No project-specific research funding or grants were received. [Research process, prompts and scoped usage](RESEARCH_PROCESS.md)
 
-The manuscript and certificate tables are licensed under CC BY 4.0. The original code and Lean proofs are licensed under MIT. Upstream dependencies retain their own licenses. [License details](LICENSE.md) · [Citation metadata](CITATION.cff)
+The manuscript and certificate tables are licensed under CC BY 4.0. The original code and Lean proofs are licensed under MIT. Upstream dependencies retain their own licenses. [License details](LICENSING.md) · [Citation metadata](CITATION.cff)

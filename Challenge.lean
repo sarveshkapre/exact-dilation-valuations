@@ -3,13 +3,22 @@ Copyright (c) 2026 Sarvesh Kapre. Released under the MIT license.
 -/
 module
 
-public import PartitionSeries
+public import Mathlib.RingTheory.PowerSeries.Expand
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 @[expose] public section
 
 namespace DilationChallenge
-open BinaryDilation (count)
+open PowerSeries
+
+/-- The finite generating series with part sizes 1, 2, ..., 2^(h-1).
+Doubling all previous sizes and adding c colors of ones gives the next series. -/
+noncomputable def finiteProduct (c : ℕ) : ℕ → PowerSeries ℤ
+  | 0 => 1
+  | h + 1 => expand (R := ℤ) 2 (by decide) (finiteProduct c h) * (mk fun _ => (1 : ℤ)) ^ c
+
+/-- Every allowed part in a partition of n is smaller than 2^(n+1). -/
+noncomputable def count (c n : ℕ) : ℤ := coeff n (finiteProduct c (n + 1))
 
 theorem even {c v u : ℕ} (hv : 0 < v) (hu : Odd u) (h : c = 2^v*u) :
     ∀ k n : ℕ, 0 < n →

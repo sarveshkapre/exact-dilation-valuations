@@ -12,5 +12,9 @@
     "propext",
     "Classical.choice",
     "Quot.sound"
+  ],
+  "definition_names": [
+    "DilationChallenge.finiteProduct",
+    "DilationChallenge.count"
   ]
 }

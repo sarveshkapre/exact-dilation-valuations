@@ -8,7 +8,7 @@ authors:
     given-names: Sarvesh
     affiliation: Independent Researcher
     orcid: "https://orcid.org/0009-0002-9326-9895"
-url: "https://sarveshkapre.com"
+url: "https://sarveshkapre.com/papers/exact-dilation-valuations/"
 license:
   - MIT
   - CC-BY-4.0
@@ -19,4 +19,5 @@ preferred-citation:
     - family-names: Kapre
       given-names: Sarvesh
       orcid: "https://orcid.org/0009-0002-9326-9895"
+  url: "https://sarveshkapre.com/papers/exact-dilation-valuations/"
   year: 2026
